@@ -1,5 +1,7 @@
 package com.ems.employee_management_system.service.impl;
 
+import static com.ems.employee_management_system.config.WorkTime.WORK_ZONE;
+
 import com.ems.employee_management_system.dto.DashboardStatsDTO;
 import com.ems.employee_management_system.dto.DashboardStatsDTO.MonthCount;
 import com.ems.employee_management_system.model.Department;
@@ -73,7 +75,7 @@ public class DashboardServiceImpl implements DashboardService {
     }
 
     private List<MonthCount> hires(Long department) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(WORK_ZONE);
         YearMonth first = YearMonth.from(today).minusMonths(11);
         Map<YearMonth, Long> monthly = new LinkedHashMap<>();
         for (int i = 0; i < 12; i++) monthly.put(first.plusMonths(i), 0L);

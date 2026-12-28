@@ -1,5 +1,7 @@
 package com.ems.employee_management_system.service.impl;
 
+import static com.ems.employee_management_system.config.WorkTime.WORK_ZONE;
+
 import com.ems.employee_management_system.dto.AttendanceDTO;
 import com.ems.employee_management_system.dto.AttendanceSummaryDTO;
 import com.ems.employee_management_system.exception.BadRequestException;
@@ -49,7 +51,7 @@ public class AttendanceServiceImpl implements AttendanceService {
             throw new BadRequestException("Cannot clock in: No employee profile is linked to your user account.");
         }
         Employee employee = empOpt.get();
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(WORK_ZONE);
 
         Optional<Attendance> existingOpt = attendanceRepository.findByEmployeeIdAndDate(employee.getId(), today);
         if (existingOpt.isPresent()) {
@@ -65,7 +67,7 @@ public class AttendanceServiceImpl implements AttendanceService {
         boolean isApprovedWfh = approvedLeaves.stream()
                 .anyMatch(l -> l.getLeaveType() == LeaveType.WFH);
 
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(WORK_ZONE);
         LocalTime nowTime = now.toLocalTime();
         int lateMin = 0;
         AttendanceStatus status = AttendanceStatus.PRESENT;
@@ -102,7 +104,7 @@ public class AttendanceServiceImpl implements AttendanceService {
             throw new BadRequestException("Cannot clock out: No employee profile is linked to your user account.");
         }
         Employee employee = empOpt.get();
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(WORK_ZONE);
 
         Attendance attendance = attendanceRepository.findByEmployeeIdAndDate(employee.getId(), today)
                 .orElseThrow(() -> new BadRequestException("You must clock in first before clocking out."));
@@ -114,7 +116,7 @@ public class AttendanceServiceImpl implements AttendanceService {
         AttendancePolicy policy = policyRepository.findById(1L)
                 .orElseThrow(() -> new ResourceNotFoundException("Default shift policy not configured"));
 
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(WORK_ZONE);
         LocalTime nowTime = now.toLocalTime();
         int overtimeMin = 0;
 
@@ -141,7 +143,7 @@ public class AttendanceServiceImpl implements AttendanceService {
             return null;
         }
         Employee employee = empOpt.get();
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(WORK_ZONE);
         return attendanceRepository.findByEmployeeIdAndDate(employee.getId(), today)
                 .map(attendanceMapper::toDTO)
                 .orElse(null);
@@ -171,7 +173,7 @@ public class AttendanceServiceImpl implements AttendanceService {
             return AttendanceSummaryDTO.builder().build();
         }
         Employee employee = empOpt.get();
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(WORK_ZONE);
         LocalDate startOfMonth = today.with(TemporalAdjusters.firstDayOfMonth());
         LocalDate endOfMonth = today.with(TemporalAdjusters.lastDayOfMonth());
 
@@ -239,7 +241,7 @@ public class AttendanceServiceImpl implements AttendanceService {
         boolean isAdmin = user.getRoles().stream()
                 .anyMatch(r -> r.getName().equals("ROLE_ADMIN"));
         if (isAdmin) {
-            return attendanceRepository.findByDate(LocalDate.now())
+            return attendanceRepository.findByDate(LocalDate.now(WORK_ZONE))
                     .stream()
                     .map(attendanceMapper::toDTO)
                     .collect(Collectors.toList());
@@ -249,7 +251,7 @@ public class AttendanceServiceImpl implements AttendanceService {
         if (manager.getDepartment() == null) {
             throw new BadRequestException("Manager is not assigned to any department.");
         }
-        return attendanceRepository.findByDepartmentIdAndDate(manager.getDepartment().getId(), LocalDate.now())
+        return attendanceRepository.findByDepartmentIdAndDate(manager.getDepartment().getId(), LocalDate.now(WORK_ZONE))
                 .stream()
                 .map(attendanceMapper::toDTO)
                 .collect(Collectors.toList());
@@ -287,14 +289,14 @@ public class AttendanceServiceImpl implements AttendanceService {
 
         List<Object[]> queryResults;
         if (isAdmin) {
-            queryResults = attendanceRepository.countStatusByDate(LocalDate.now());
+            queryResults = attendanceRepository.countStatusByDate(LocalDate.now(WORK_ZONE));
         } else {
             Employee manager = getEmployeeByUsername(managerUsername);
             if (manager.getDepartment() == null) {
                 throw new BadRequestException("Manager is not assigned to any department.");
             }
             queryResults = attendanceRepository.countStatusByDepartmentIdAndDate(
-                    manager.getDepartment().getId(), LocalDate.now());
+                    manager.getDepartment().getId(), LocalDate.now(WORK_ZONE));
         }
 
         Map<String, Long> statusCounts = new HashMap<>();

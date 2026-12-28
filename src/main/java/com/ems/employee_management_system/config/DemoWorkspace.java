@@ -1,5 +1,7 @@
 package com.ems.employee_management_system.config;
 
+import static com.ems.employee_management_system.config.WorkTime.WORK_ZONE;
+
 import com.ems.employee_management_system.model.Department;
 import com.ems.employee_management_system.model.Employee;
 import com.ems.employee_management_system.model.EmployeeStatus;
@@ -58,7 +60,7 @@ public class DemoWorkspace {
             };
             int[] teamOrder = {0, 1, 0, 3, 2, 1, 0, 4, 2, 0, 1, 3};
             int[] monthlyHires = {2, 3, 1, 2, 4, 2, 3, 2, 5, 3, 6, 3};
-            var today = LocalDate.now();
+            var today = LocalDate.now(WORK_ZONE);
             int index = 0;
             for (int month = 0; month < monthlyHires.length; month++) {
                 var start = today.withDayOfMonth(1).minusMonths(monthlyHires.length - 1 - month);

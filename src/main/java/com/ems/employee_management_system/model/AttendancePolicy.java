@@ -1,5 +1,7 @@
 package com.ems.employee_management_system.model;
 
+import static com.ems.employee_management_system.config.WorkTime.WORK_ZONE;
+
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -42,12 +44,12 @@ public class AttendancePolicy {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
+        createdAt = LocalDateTime.now(WORK_ZONE);
+        updatedAt = LocalDateTime.now(WORK_ZONE);
     }
 
     @PreUpdate
     protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now(WORK_ZONE);
     }
 }

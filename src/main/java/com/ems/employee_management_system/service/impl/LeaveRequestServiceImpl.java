@@ -1,5 +1,7 @@
 package com.ems.employee_management_system.service.impl;
 
+import static com.ems.employee_management_system.config.WorkTime.WORK_ZONE;
+
 import com.ems.employee_management_system.dto.LeaveRequestDTO;
 import com.ems.employee_management_system.exception.BadRequestException;
 import com.ems.employee_management_system.exception.ResourceNotFoundException;
@@ -265,7 +267,7 @@ public class LeaveRequestServiceImpl implements LeaveRequestService {
     }
 
     private void populateAttendanceForApprovedLeave(LeaveRequest request) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(WORK_ZONE);
         for (LocalDate date = request.getStartDate(); !date.isAfter(request.getEndDate()); date = date.plusDays(1)) {
             if (!date.isAfter(today)) {
                 final LocalDate currentDate = date;

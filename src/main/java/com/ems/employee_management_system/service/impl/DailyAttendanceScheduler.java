@@ -1,5 +1,7 @@
 package com.ems.employee_management_system.service.impl;
 
+import static com.ems.employee_management_system.config.WorkTime.WORK_ZONE;
+
 import com.ems.employee_management_system.model.*;
 import com.ems.employee_management_system.repository.AttendancePolicyRepository;
 import com.ems.employee_management_system.repository.AttendanceRepository;
@@ -39,10 +41,10 @@ public class DailyAttendanceScheduler {
     /**
      * Nightly finalization task running at 11:59 PM every day.
      */
-    @Scheduled(cron = "0 59 23 * * ?")
+    @Scheduled(cron = "0 59 23 * * ?", zone = "Asia/Kolkata")
     @Transactional
     public void finalizeDailyAttendance() {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(WORK_ZONE);
         log.info("Starting Daily Auto-Attendance Finalization Scheduler for date: {}", today);
         finalizeAttendanceForDate(today);
         log.info("Daily Auto-Attendance Finalization Scheduler completed successfully.");

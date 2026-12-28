@@ -1,7 +1,10 @@
 package com.ems.employee_management_system;
 
+import static com.ems.employee_management_system.config.WorkTime.WORK_ZONE;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,11 +34,15 @@ class EmployeeManagementSystemApplicationTests {
 
     @Test
     void dashboardRespectsAccountScope() throws Exception {
+        var currentMonth = YearMonth.now(WORK_ZONE);
         mvc.perform(get("/api/dashboard/stats").header("Authorization", signIn("admin")))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.totalEmployees").value(36))
                 .andExpect(jsonPath("$.activeEmployees").value(34))
                 .andExpect(jsonPath("$.totalDepartments").value(5))
                 .andExpect(jsonPath("$.monthlyHires.length()").value(12))
+                .andExpect(jsonPath("$.monthlyHires[0].month").value(currentMonth.minusMonths(11).toString()))
+                .andExpect(jsonPath("$.monthlyHires[0].count").value(2))
+                .andExpect(jsonPath("$.monthlyHires[11].month").value(currentMonth.toString()))
                 .andExpect(jsonPath("$.monthlyHires[11].count").value(3));
         mvc.perform(get("/api/dashboard/stats").header("Authorization", signIn("manager")))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.departmentName").value("Engineering"))
@@ -67,7 +74,7 @@ class EmployeeManagementSystemApplicationTests {
 
     @Test
     void managerCanApproveAnEmployeeRequest() throws Exception {
-        var day = LocalDate.now().plusDays(3);
+        var day = LocalDate.now(WORK_ZONE).plusDays(3);
         var body = Map.of("leaveType", "CASUAL", "reason", "Family visit", "startDate", day, "endDate", day);
         var result = mvc.perform(post("/api/leaves").header("Authorization", signIn("employee"))
                         .contentType(APPLICATION_JSON).content(json.writeValueAsBytes(body)))
