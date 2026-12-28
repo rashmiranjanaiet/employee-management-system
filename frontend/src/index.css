@@ -1,0 +1,31 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Outfit;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2');
+}
+:root {
+  --ink: #182e27;
+  --muted: #63736d;
+  --green: #155341;
+  --line: #dfe6e1;
+  --surface: #f6f8f5;
+}
+body { margin: 0; }
+.wordmark {
+  display: inline-flex; align-items: center; gap: 10px; font: 680 28px/1 Outfit, sans-serif;
+  color: var(--ink); letter-spacing: -1.15px; text-decoration: none;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

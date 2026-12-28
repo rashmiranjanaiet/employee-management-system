@@ -1,0 +1,29 @@
+.login {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100dvh;
+  background: #fffefa; padding: clamp(14px, 1.6vw, 28px);
+}
+.login-column {
+  display: flex; flex-direction: column; gap: 44px; justify-content: space-between;
+  width: min(390px, 79%); margin: 0 auto; padding: clamp(20px, 4vh, 54px) 0;
+}
+.login-column h1 { margin: 0; font: 620 clamp(36px, 3.3vw, 48px)/1.15 Outfit, sans-serif; letter-spacing: -1.6px; }
+.login-column p { margin: 10px 0 32px; color: var(--muted); font-size: 15px; }
+.login-column label { display: block; margin: 21px 0 8px; font-size: 14px; font-weight: 570; }
+.login-column .MuiOutlinedInput-root { height: 50px; border-radius: 10px; font-size: 15px; background: white; }
+.login-column input::placeholder { opacity: 1; color: #82918b; }
+#login-submit { margin-top: 28px; height: 50px; border-radius: 10px; font-size: 16px; }
+.login-column small { color: var(--muted); font-size: 12px; }
+.login-art { position: relative; border-radius: 22px; overflow: hidden; background: #ffdeb0; }
+.login-art img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+.demo-roles > div { display: flex; align-items: center; gap: 8px; }
+.demo-roles > div:first-child { margin: 32px 0 20px; font-size: 13px; color: var(--muted); gap: 16px; }
+.demo-roles > div:first-child::before, .demo-roles > div:first-child::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.demo-roles button { flex: 1; min-width: 0; font-size: 13px; border-color: #ccd9d0; padding: 9px 4px; }
+@media(max-width: 800px) {
+  .login { grid-template-columns: 1fr; padding: 0; }
+  .login-column { width: min(400px, 86%); padding: 32px 0; }
+  .login-art { display: none; }
+}
+@media(max-width: 400px) {
+  .demo-roles > div:last-child { display: grid; grid-template-columns: 1fr 1fr; }
+}
